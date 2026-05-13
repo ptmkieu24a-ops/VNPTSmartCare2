@@ -11,61 +11,9 @@
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <link rel="stylesheet" href="../css/style.css">
     <style>
-        :root {
-            --blue-50: #eff6ff;
-            --blue-100: #dbeafe;
-            --blue-200: #bfdbfe;
-            --blue-400: #60a5fa;
-            --blue-600: #2563eb;
-            --blue-700: #1d4ed8;
-            --blue-900: #1e3a8a;
-            --gray-50: #f9fafb;
-            --gray-100: #f3f4f6;
-            --gray-200: #e5e7eb;
-            --gray-600: #4b5563;
-            --gray-700: #374151;
-            --gray-900: #111827;
-            --green-400: #4ade80;
-            --yellow-400: #facc15;
-        }
-
-        body {
-            font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
-            background: #fff;
-            color: #1f2937;
-            padding-top: 0;
-        }
-
-        /* Navbar đồng bộ */
-        .navbar {
-            background: rgba(255, 255, 255, 0.95);
-            backdrop-filter: blur(10px);
-            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
-            padding: 0.75rem 0;
-        }
-
-        .navbar-brand {
-            font-weight: 800;
-            font-style: italic;
-            letter-spacing: -0.5px;
-            color: #1e3a8a;
-        }
-
-        .nav-link {
-            font-weight: 600;
-            font-size: 0.9rem;
-            letter-spacing: 0.02em;
-            color: #1f2937;
-            transition: color 0.2s;
-        }
-
-        .nav-link:hover {
-            color: #2563eb;
-        }
-
+        /* ========== Chi tiết dịch vụ ========== */
         .page-container {
             padding-top: 7rem;
-            /* bù navbar */
             padding-bottom: 5rem;
             min-height: 100vh;
         }
@@ -73,7 +21,7 @@
         .back-link {
             display: inline-flex;
             align-items: center;
-            color: #2563eb;
+            color: var(--blue-600);
             font-weight: 700;
             text-transform: uppercase;
             letter-spacing: 0.1em;
@@ -85,12 +33,12 @@
 
         .back-link:hover {
             transform: translateX(-4px);
-            color: #1d4ed8;
+            color: var(--blue-700);
         }
 
         .back-link i {
-            transition: transform 0.2s;
             margin-right: 0.5rem;
+            transition: transform 0.2s;
         }
 
         .back-link:hover i {
@@ -98,8 +46,8 @@
         }
 
         .badge-trust {
-            background: #eff6ff;
-            color: #1d4ed8;
+            background: var(--blue-50);
+            color: var(--blue-700);
             padding: 0.3rem 0.8rem;
             border-radius: 999px;
             font-weight: 700;
@@ -113,7 +61,7 @@
         .service-title {
             font-size: 2rem;
             font-weight: 800;
-            color: #111827;
+            color: var(--gray-900);
             line-height: 1.2;
             margin-bottom: 1.5rem;
         }
@@ -126,7 +74,7 @@
 
         .service-description {
             font-size: 1.1rem;
-            color: #4b5563;
+            color: var(--gray-600);
             line-height: 1.7;
             margin-bottom: 2.5rem;
         }
@@ -139,12 +87,12 @@
             padding: 1rem;
             border-radius: 0.75rem;
             box-shadow: 0 1px 2px rgba(0, 0, 0, 0.05);
-            border: 1px solid #f9fafb;
+            border: 1px solid var(--gray-50);
         }
 
         .feature-item .check-badge {
-            background: #dbeafe;
-            color: #2563eb;
+            background: var(--blue-100);
+            color: var(--blue-600);
             padding: 0.25rem;
             border-radius: 0.5rem;
             flex-shrink: 0;
@@ -154,11 +102,11 @@
         .feature-item span {
             font-size: 0.875rem;
             font-weight: 500;
-            color: #374151;
+            color: var(--gray-700);
         }
 
         .commitment-card {
-            background: #1e3a8a;
+            background: var(--blue-900);
             border-radius: 1.5rem;
             padding: 2rem;
             color: white;
@@ -195,19 +143,19 @@
             border-radius: 1.5rem;
             box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
             overflow: hidden;
-            border: 1px solid #f3f4f6;
+            border: 1px solid var(--gray-100);
         }
 
         .pricing-header {
-            background: #f9fafb;
+            background: var(--gray-50);
             padding: 1.5rem 2rem;
-            border-bottom: 1px solid #e5e7eb;
+            border-bottom: 1px solid var(--gray-200);
         }
 
         .pricing-header h3 {
             font-weight: 700;
             font-size: 1.25rem;
-            color: #111827;
+            color: var(--gray-900);
             text-align: center;
         }
 
@@ -220,17 +168,17 @@
             justify-content: space-between;
             align-items: center;
             padding: 1rem;
-            background: #f9fafb;
+            background: var(--gray-50);
             border-radius: 1rem;
-            border: 1px solid #f3f4f6;
+            border: 1px solid var(--gray-100);
             margin-bottom: 0.75rem;
             transition: all 0.2s;
         }
 
         .pricing-row:hover {
-            background: #2563eb;
+            background: var(--blue-600);
             color: white;
-            border-color: #2563eb;
+            border-color: var(--blue-600);
         }
 
         .pricing-row .duration {
@@ -242,29 +190,24 @@
             font-size: 1.1rem;
         }
 
-        .pricing-row:hover .price,
-        .pricing-row:hover .duration {
-            color: white;
-        }
-
         .register-box {
             margin-top: 2rem;
-            background: #eff6ff;
+            background: var(--blue-50);
             border-radius: 1rem;
             padding: 2rem;
             text-align: center;
-            border: 1px solid #bfdbfe;
+            border: 1px solid var(--blue-100);
         }
 
         .register-box p {
             font-weight: 700;
-            color: #1e3a8a;
+            color: var(--blue-900);
             margin-bottom: 1rem;
         }
 
-        .btn-register {
+        .btn-register-now {
             width: 100%;
-            background: #2563eb;
+            background: var(--blue-600);
             color: white;
             border: none;
             padding: 1rem;
@@ -279,40 +222,27 @@
             transition: background 0.2s;
         }
 
-        .btn-register:hover {
-            background: #1d4ed8;
+        .btn-register-now:hover {
+            background: var(--blue-700);
         }
 
         .note-text {
             font-size: 0.7rem;
-            color: #2563eb;
+            color: var(--blue-600);
             font-weight: 500;
             text-transform: uppercase;
             letter-spacing: 0.1em;
             margin-top: 1rem;
         }
 
-        /* Animation khi load nội dung */
         .content-left,
         .content-right {
             opacity: 0;
-            animation: fadeSlideUp 0.6s ease forwards;
+            animation: fadeInUp 0.6s ease forwards;
         }
 
         .content-right {
             animation-delay: 0.15s;
-        }
-
-        @keyframes fadeSlideUp {
-            from {
-                opacity: 0;
-                transform: translateY(20px);
-            }
-
-            to {
-                opacity: 1;
-                transform: translateY(0);
-            }
         }
     </style>
 </head>
@@ -448,7 +378,7 @@
 
             // Nếu không tìm thấy, điều hướng về trang chủ
             if (!service) {
-                window.location.href = 'index.html';
+                window.location.href = 'trangchu.php';
                 return;
             }
 
@@ -511,7 +441,7 @@
                         </div>
                         <div class="register-box">
                             <p>Quý khách cần báo giá chi tiết?</p>
-                            <button class="btn-register" onclick="alert('Chức năng đăng ký sẽ được gửi đến VNPT. (Demo)')">
+                            <button class="btn-register-now" onclick="alert('Chức năng đăng ký sẽ được gửi đến VNPT. (Demo)')">
                                 <i class="fa-solid fa-phone"></i>
                                 <span>Đăng ký ngay</span>
                             </button>

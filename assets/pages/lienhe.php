@@ -11,82 +11,18 @@
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <link rel="stylesheet" href="../css/style.css">
     <style>
-        :root {
-            --blue-50: #eff6ff;
-            --blue-100: #dbeafe;
-            --blue-200: #bfdbfe;
-            --blue-400: #60a5fa;
-            --blue-600: #2563eb;
-            --blue-700: #1d4ed8;
-            --blue-900: #1e3a8a;
-            --gray-50: #f9fafb;
-            --gray-100: #f3f4f6;
-            --gray-200: #e5e7eb;
-            --gray-400: #9ca3af;
-            --gray-600: #4b5563;
-            --gray-700: #374151;
-            --gray-900: #111827;
-            --green-50: #f0fdf4;
-            --green-600: #16a34a;
-            --purple-50: #faf5ff;
-            --purple-600: #9333ea;
-            --red-50: #fef2f2;
-            --red-600: #dc2626;
-            --orange-50: #fff7ed;
-            --orange-600: #ea580c;
-            --slate-50: #f8fafc;
-            --slate-600: #475569;
-            --slate-900: #0f172a;
-        }
-
-        body {
-            font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
-            background: #fff;
-            color: #1f2937;
-            padding-top: 0;
-        }
-
-        /* Navbar đồng bộ */
-        .navbar {
-            background: rgba(255, 255, 255, 0.95);
-            backdrop-filter: blur(10px);
-            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
-            padding: 0.75rem 0;
-        }
-
-        .navbar-brand {
-            font-weight: 800;
-            font-style: italic;
-            letter-spacing: -0.5px;
-            color: #1e3a8a;
-        }
-
-        .nav-link {
-            font-weight: 600;
-            font-size: 0.9rem;
-            letter-spacing: 0.02em;
-            color: #1f2937;
-            transition: color 0.2s;
-        }
-
-        .nav-link:hover {
-            color: #2563eb;
-        }
-
-        /* Contact Header */
         .contact-header {
-            background: #2563eb;
+            background: var(--blue-600);
             padding: 5rem 0;
             color: white;
             text-align: center;
             margin-top: 76px;
-            /* bù navbar */
         }
 
         .contact-header h1 {
             font-size: 2.25rem;
             font-weight: 800;
-            margin-bottom: 1.5rem;
+            margin-bottom: 20px;
         }
 
         @media (min-width: 768px) {
@@ -96,27 +32,26 @@
         }
 
         .contact-header p {
-            color: #eff6ff;
-            font-size: 1.1rem;
+            color: var(--blue-50);
+            font-size: 1.125rem;
             max-width: 48rem;
             margin: 0 auto;
             font-weight: 500;
             line-height: 1.7;
         }
 
-        /* About Section */
         .about-section {
             padding: 4rem 0;
             background: white;
-            border-bottom: 1px solid #f8fafc;
+            border-bottom: 1px solid var(--slate-50);
         }
 
         .about-badge {
-            background: #eff6ff;
-            color: #1d4ed8;
+            background: var(--blue-50);
+            color: var(--blue-700);
             padding: 0.4rem 1rem;
             border-radius: 999px;
-            font-size: 0.7rem;
+            font-size: 12px;
             font-weight: 900;
             text-transform: uppercase;
             letter-spacing: 0.1em;
@@ -127,7 +62,7 @@
         .about-title {
             font-size: 1.5rem;
             font-weight: 900;
-            color: #0f172a;
+            color: var(--slate-900);
             letter-spacing: -0.02em;
             margin-bottom: 1.5rem;
         }
@@ -135,18 +70,23 @@
         @media (min-width: 768px) {
             .about-title {
                 font-size: 1.875rem;
+                text-wrap: pretty;
+                margin: 20px 0;
             }
         }
 
         .about-text {
-            color: #475569;
-            line-height: 1.7;
+            color: var(--slate-600);
+            line-height: 1.8;
             font-size: 1rem;
+            text-align: justify;
+            text-align-last: center;
+            text-wrap: pretty;
         }
 
         .about-text .highlight {
             font-weight: 700;
-            color: #2563eb;
+            color: var(--blue-600);
         }
 
         .about-text .italic {
@@ -156,25 +96,23 @@
 
         .about-divider {
             width: 5rem;
-            height: 0.25rem;
-            background: #2563eb;
+            height: 0.375rem;
+            background: var(--blue-600);
             margin: 1.5rem auto 0;
             border-radius: 999px;
         }
 
-        /* Contact Info & Form Section */
         .contact-main {
             padding: 5rem 0;
-            background: #f8fafc;
+            background: var(--slate-50);
         }
 
-        /* Contact cards */
         .info-card {
             background: white;
             padding: 1.5rem;
             border-radius: 1rem;
-            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -2px rgba(0, 0, 0, 0.1);
-            border: 1px solid #f9fafb;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+            border: 1px solid var(--gray-50);
             display: flex;
             align-items: flex-start;
             gap: 1rem;
@@ -202,18 +140,6 @@
             animation-delay: 0.4s;
         }
 
-        @keyframes fadeInLeft {
-            from {
-                opacity: 0;
-                transform: translateX(-20px);
-            }
-
-            to {
-                opacity: 1;
-                transform: translateX(0);
-            }
-        }
-
         .icon-circle {
             width: 3rem;
             height: 3rem;
@@ -226,50 +152,49 @@
         }
 
         .icon-blue {
-            background: #eff6ff;
-            color: #2563eb;
+            background: var(--blue-50);
+            color: var(--blue-600);
         }
 
         .icon-green {
-            background: #f0fdf4;
-            color: #16a34a;
+            background: var(--green-100);
+            color: var(--green-600);
         }
 
         .icon-purple {
-            background: #faf5ff;
-            color: #9333ea;
+            background: var(--purple-50);
+            color: var(--purple-600);
         }
 
         .icon-red {
-            background: #fef2f2;
-            color: #dc2626;
+            background: var(--red-50);
+            color: var(--red-600);
         }
 
         .icon-orange {
-            background: #fff7ed;
-            color: #ea580c;
+            background: var(--orange-50);
+            color: var(--orange-600);
         }
 
         .info-card h3 {
             font-weight: 700;
-            color: #111827;
+            color: var(--gray-900);
             font-size: 0.95rem;
             margin-bottom: 0.25rem;
         }
 
         .info-card p {
-            color: #4b5563;
+            color: var(--gray-600);
             font-size: 0.85rem;
             margin: 0;
         }
 
-        /* Form card */
         .form-card {
             background: white;
             padding: 2rem;
             border-radius: 1.5rem;
-            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
-            border: 1px solid #f3f4f6;
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1);
+            border: 1px solid var(--gray-100);
             animation: fadeInUp 0.6s ease;
         }
 
@@ -279,73 +204,60 @@
             }
         }
 
-        @keyframes fadeInUp {
-            from {
-                opacity: 0;
-                transform: translateY(20px);
-            }
-
-            to {
-                opacity: 1;
-                transform: translateY(0);
-            }
-        }
-
         .form-card h2 {
             font-size: 1.5rem;
             font-weight: 700;
-            color: #111827;
+            color: var(--gray-900);
             margin-bottom: 2rem;
         }
 
-        .form-label {
+        .form-card .form-control,
+        .form-card .form-select {
+            padding: 0.8rem 1.2rem;
+            border-radius: 0.75rem;
+            border: 1px solid var(--slate-200);
+            transition: all 0.3s ease;
+            background-color: var(--slate-50);
+        }
+
+        .form-card .form-control:focus,
+        .form-card .form-select:focus {
+            border-color: var(--blue-400);
+            box-shadow: 0 0 0 4px rgba(96, 165, 250, 0.15);
+            background-color: white;
+        }
+
+        .form-card .form-label {
             font-weight: 700;
-            font-size: 0.875rem;
-            color: #374151;
+            color: var(--slate-700);
+            font-size: 0.9rem;
             margin-bottom: 0.5rem;
         }
 
-        .form-control,
-        .form-select {
-            padding: 0.75rem 1rem;
-            border-radius: 0.75rem;
-            border: 1px solid #e5e7eb;
-            transition: all 0.2s;
-            font-size: 0.95rem;
-        }
-
-        .form-control:focus,
-        .form-select:focus {
-            border-color: #2563eb;
-            box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
-            outline: none;
-        }
-
         .btn-submit {
-            width: 100%;
-            background: #2563eb;
+            background: var(--blue-600);
             color: white;
             border: none;
-            padding: 1rem;
-            border-radius: 0.75rem;
-            font-weight: 700;
+            padding: 1rem 2.5rem;
+            border-radius: 999px;
+            font-weight: 800;
             font-size: 1rem;
-            display: flex;
+            display: inline-flex;
             align-items: center;
-            justify-content: center;
-            gap: 0.5rem;
+            gap: 0.75rem;
             box-shadow: 0 10px 15px -3px rgba(37, 99, 235, 0.3);
-            transition: background 0.2s;
+            transition: all 0.3s ease;
         }
 
         .btn-submit:hover {
-            background: #1d4ed8;
+            background: var(--blue-700);
+            transform: translateY(-3px);
+            box-shadow: 0 15px 25px -5px rgba(37, 99, 235, 0.4);
         }
 
-        /* Map Section */
         .map-section {
             height: 400px;
-            background: #e5e7eb;
+            background: var(--gray-200);
             position: relative;
             overflow: hidden;
             filter: grayscale(1);
@@ -380,30 +292,30 @@
             text-align: center;
             max-width: 28rem;
             margin: 0 1rem;
-            border: 1px solid #dbeafe;
+            border: 1px solid var(--blue-100);
         }
 
         .map-card i {
             font-size: 2.5rem;
-            color: #2563eb;
+            color: var(--blue-600);
             margin-bottom: 1rem;
         }
 
         .map-card h3 {
             font-weight: 700;
-            color: #111827;
+            color: var(--gray-900);
             font-size: 1.25rem;
             margin-bottom: 0.5rem;
         }
 
         .map-card p {
-            color: #4b5563;
+            color: var(--gray-600);
             font-size: 0.875rem;
             margin-bottom: 0.25rem;
         }
 
-        .map-card .map-link {
-            color: #2563eb;
+        .map-link {
+            color: var(--blue-600);
             font-size: 0.75rem;
             font-weight: 700;
             text-transform: uppercase;
@@ -413,7 +325,7 @@
             display: inline-block;
         }
 
-        .map-card .map-link:hover {
+        .map-link:hover {
             text-decoration: underline;
         }
     </style>
@@ -442,12 +354,10 @@
                 <h2 class="about-title">Đơn vị cung cấp giải pháp số hàng đầu tại Bình Thủy</h2>
                 <p class="about-text">
                     <span class="highlight">VNPT Bình Thủy</span> tự hào là đơn vị trực thuộc Viễn thông Cần Thơ (VNPT
-                    Cần Thơ) – thành viên của Tập đoàn Bưu chính Viễn thông Việt Nam.
-                    Chúng tôi là đơn vị chủ quản cung cấp hệ sinh thái dịch vụ Viễn thông và Công nghệ thông tin toàn
-                    diện,
-                    đáp ứng nhu cầu của khách hàng cá nhân, hộ gia đình, chính quyền địa phương và cộng đồng doanh
-                    nghiệp trên địa bàn quận Bình Thủy
-                    (bao gồm các phường: <span class="italic">Bình Thủy, Long Tuyền, Thới An Đông, Phước Thới</span>).
+                    Cần Thơ) – thành viên của Tập đoàn Bưu chính Viễn thông Việt&nbsp;Nam.
+                    Chúng tôi là đơn vị chủ quản cung cấp hệ sinh thái dịch vụ Viễn thông và Công nghệ thông tin toàn diện,
+                    đáp ứng nhu cầu của khách hàng cá nhân, hộ gia đình, chính quyền địa phương và cộng đồng doanh nghiệp
+                    trên địa bàn quận Bình&nbsp;Thủy (bao gồm các phường: <span class="italic">Bình Thủy, Long Tuyền, Thới An Đông, Phước&nbsp;Thới</span>).
                 </p>
                 <div class="about-divider"></div>
             </div>
@@ -538,10 +448,12 @@
                                 <textarea id="message" name="message" class="form-control" rows="4"
                                     placeholder="Nội dung chi tiết..."></textarea>
                             </div>
-                            <button type="submit" class="btn-submit">
-                                <i class="fa-solid fa-paper-plane"></i>
-                                <span>Gửi yêu cầu ngay</span>
-                            </button>
+                            <div class="text-center mt-4">
+                                <button type="submit" class="btn-submit">
+                                    <i class="fa-solid fa-paper-plane"></i>
+                                    <span>Gửi yêu cầu ngay</span>
+                                </button>
+                            </div>
                         </form>
                     </div>
                 </div>

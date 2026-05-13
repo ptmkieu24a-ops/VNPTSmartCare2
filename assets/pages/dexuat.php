@@ -11,75 +11,21 @@
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <link rel="stylesheet" href="../css/style.css">
     <style>
-        :root {
-            --blue-50: #eff6ff;
-            --blue-100: #dbeafe;
-            --blue-200: #bfdbfe;
-            --blue-500: #3b82f6;
-            --blue-600: #2563eb;
-            --blue-700: #1d4ed8;
-            --blue-900: #1e3a8a;
-            --slate-100: #f1f5f9;
-            --slate-500: #64748b;
-            --slate-700: #334155;
-            --gray-50: #f9fafb;
-            --gray-100: #f3f4f6;
-            --gray-500: #6b7280;
-            --gray-600: #4b5563;
-            --gray-700: #374151;
-            --gray-900: #111827;
-            --green-100: #dcfce7;
-            --green-700: #15803d;
-        }
-
-        body {
-            font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
-            background: #f9fafb;
-            color: #1f2937;
-            padding-top: 0;
-        }
-
-        /* Navbar (đồng bộ với trang Home) */
-        .navbar {
-            background: rgba(255, 255, 255, 0.95);
-            backdrop-filter: blur(10px);
-            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
-            padding: 0.75rem 0;
-        }
-
-        .navbar-brand {
-            font-weight: 800;
-            font-style: italic;
-            letter-spacing: -0.5px;
-            color: #1e3a8a;
-        }
-
-        .nav-link {
-            font-weight: 600;
-            font-size: 0.9rem;
-            letter-spacing: 0.02em;
-            color: #1f2937;
-            transition: color 0.2s;
-        }
-
-        .nav-link:hover {
-            color: #2563eb;
-        }
-
+        /* ========== Tư vấn Online ========== */
         .main-container {
             padding-top: 7rem;
-            /* bù navbar fixed */
+            /* bù thêm cho khoảng cách từ hero */
             padding-bottom: 4rem;
             min-height: 100vh;
+            background: var(--gray-50);
         }
 
-        /* Card container */
         .survey-card {
             background: white;
             border-radius: 1.5rem;
-            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1);
             padding: 2.5rem 2rem;
-            border: 1px solid #dbeafe;
+            border: 1px solid var(--blue-100);
         }
 
         @media (min-width: 768px) {
@@ -89,7 +35,7 @@
         }
 
         .header-icon {
-            background: #2563eb;
+            background: var(--blue-600);
             color: white;
             padding: 0.5rem;
             border-radius: 0.75rem;
@@ -102,21 +48,21 @@
 
         .progress {
             height: 0.5rem;
-            background: #f3f4f6;
+            background: var(--gray-100);
             border-radius: 999px;
             margin-bottom: 3rem;
             overflow: hidden;
         }
 
         .progress-bar {
-            background: #2563eb;
+            background: var(--blue-600);
             transition: width 0.4s ease;
         }
 
         .question-text {
             font-size: 1.25rem;
             font-weight: 700;
-            color: #1e3a8a;
+            color: var(--blue-900);
             line-height: 1.4;
             margin-bottom: 2rem;
         }
@@ -127,34 +73,36 @@
             justify-content: space-between;
             padding: 1.25rem 1.5rem;
             border-radius: 1rem;
-            border: 2px solid #f1f5f9;
+            border: 2px solid var(--slate-100);
             background: white;
             transition: all 0.2s;
             text-align: left;
             font-weight: 600;
-            color: #374151;
+            color: var(--gray-700);
             width: 100%;
             margin-bottom: 1rem;
             cursor: pointer;
         }
 
-        .option-btn:hover {
-            border-color: #2563eb;
-            background: #eff6ff;
-            color: #1e3a8a;
+        .option-btn:hover,
+        .option-btn.selected {
+            border-color: var(--blue-600);
+            background: var(--blue-50);
+            color: var(--blue-900);
         }
 
         .option-btn i {
-            color: #9ca3af;
+            color: var(--gray-400);
             transition: color 0.2s;
         }
 
-        .option-btn:hover i {
-            color: #2563eb;
+        .option-btn:hover i,
+        .option-btn.selected i {
+            color: var(--blue-600);
         }
 
         .btn-finish {
-            background: #2563eb;
+            background: var(--blue-600);
             color: white;
             padding: 1rem 2.5rem;
             border-radius: 1rem;
@@ -169,13 +117,12 @@
         }
 
         .btn-finish:hover {
-            background: #1d4ed8;
+            background: var(--blue-700);
             transform: translateY(-1px);
         }
 
-        /* Kết quả */
         .badge-complete {
-            background: #dcfce7;
+            background: var(--green-100);
             color: #15803d;
             padding: 0.5rem 1.5rem;
             border-radius: 999px;
@@ -190,7 +137,7 @@
             border-radius: 1.5rem;
             overflow: hidden;
             box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1);
-            border: 1px solid #f1f5f9;
+            border: 1px solid var(--slate-100);
             transition: all 0.3s;
             display: flex;
             flex-direction: column;
@@ -199,12 +146,12 @@
 
         .result-service-card:hover {
             transform: translateY(-8px);
-            border-color: #bfdbfe;
+            border-color: var(--blue-200);
             box-shadow: 0 25px 30px -12px rgba(0, 0, 0, 0.15);
         }
 
         .service-header {
-            background: #2563eb;
+            background: var(--blue-600);
             color: white;
             padding: 2rem 1.5rem;
             text-align: center;
@@ -227,7 +174,7 @@
         }
 
         .service-body p {
-            color: #64748b;
+            color: var(--slate-500);
             font-size: 0.8rem;
             font-weight: 500;
             line-height: 1.7;
@@ -247,26 +194,26 @@
             gap: 0.75rem;
             font-size: 0.8rem;
             font-weight: 600;
-            color: #334155;
+            color: var(--slate-700);
             margin-bottom: 1rem;
         }
 
         .feature-list li i {
-            color: #2563eb;
+            color: var(--blue-600);
             margin-top: 0.2rem;
             flex-shrink: 0;
         }
 
         .service-footer {
-            border-top: 1px solid #f1f5f9;
+            border-top: 1px solid var(--slate-100);
             padding-top: 1.5rem;
             display: flex;
             justify-content: space-between;
             align-items: center;
         }
 
-        .service-footer .detail-link {
-            color: #2563eb;
+        .detail-link {
+            color: var(--blue-600);
             font-size: 0.7rem;
             font-weight: 900;
             text-transform: uppercase;
@@ -274,12 +221,12 @@
             text-decoration: none;
         }
 
-        .service-footer .detail-link:hover {
+        .detail-link:hover {
             text-decoration: underline;
         }
 
         .btn-register {
-            background: #2563eb;
+            background: var(--blue-600);
             color: white;
             border: none;
             padding: 0.75rem 1.5rem;
@@ -293,11 +240,11 @@
         }
 
         .btn-register:hover {
-            background: #1d4ed8;
+            background: var(--blue-700);
         }
 
         .reset-link {
-            color: #6b7280;
+            color: var(--gray-500);
             font-weight: 600;
             text-decoration: none;
             display: inline-flex;
@@ -308,24 +255,7 @@
         }
 
         .reset-link:hover {
-            color: #2563eb;
-        }
-
-        /* Fade animation for step transition */
-        .fade-in {
-            animation: fadeSlideIn 0.3s ease;
-        }
-
-        @keyframes fadeSlideIn {
-            from {
-                opacity: 0;
-                transform: translateX(15px);
-            }
-
-            to {
-                opacity: 1;
-                transform: translateX(0);
-            }
+            color: var(--blue-600);
         }
     </style>
 </head>
@@ -499,8 +429,9 @@
                 const q = QUESTIONS[currentStep];
                 let html = `<h2 class="question-text">${q.text}</h2><div class="d-grid gap-3">`;
                 q.options.forEach((opt, idx) => {
+                    const isSelected = answers[currentStep] === opt.value ? 'selected' : '';
                     html += `
-            <button class="option-btn" data-value="${opt.value}" data-type="${opt.type}">
+            <button class="option-btn ${isSelected}" data-value="${opt.value}" data-type="${opt.type}">
               <span>${opt.label}</span>
               <i class="fa-solid fa-chevron-right"></i>
             </button>
@@ -546,8 +477,15 @@
                     currentStep++;
                     renderQuestion();
                 } else {
-                    // Ở bước cuối, cần bấm nút để kết thúc
-                    renderQuestion(); // render lại để hiện nút
+                    // Ở bước cuối, không render lại toàn bộ để tránh mất hiệu ứng (flicker)
+                    document.querySelectorAll('.option-btn').forEach(btn => {
+                        if (btn.dataset.value === value) {
+                            btn.classList.add('selected');
+                        } else {
+                            btn.classList.remove('selected');
+                        }
+                    });
+                    finishButtonContainer.style.display = 'block';
                 }
             }
 
@@ -578,7 +516,7 @@
                     ${features.map(f => `<li><i class="fa-solid fa-circle-check"></i><span>${f}</span></li>`).join('')}
                   </ul>
                   <div class="service-footer">
-                    <a href="/chitiet-dv/${service.id}" class="detail-link">Chi tiết <i class="fa-solid fa-arrow-right ms-1"></i></a>
+                    <a href="chitiet.php?id=${service.id}" class="detail-link">Chi tiết <i class="fa-solid fa-arrow-right ms-1"></i></a>
                     <button class="btn-register">ĐĂNG KÝ</button>
                   </div>
                 </div>
