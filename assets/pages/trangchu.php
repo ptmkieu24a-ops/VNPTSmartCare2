@@ -1,3 +1,18 @@
+<?php
+require_once '../../config/db_connection.php';
+// require_once: File bắt buộc phải tồn tại
+// Nếu lỗi, dừng chương trình luôn
+// Chỉ nạp 1 lần duy nhất
+
+$sql = "SELECT dv.* FROM dich_vu dv WHERE dv.trang_thai = 1 ORDER BY dv.thu_tu ASC";
+$result = $conn->query($sql);
+$services = [];
+if ($result && $result->num_rows > 0) {
+    while ($row = $result->fetch_assoc()) {
+        $services[] = $row;
+    }
+}
+?>
 <!DOCTYPE html>
 <html lang="vi">
 
@@ -161,11 +176,22 @@
             padding: 5rem 0;
         }
 
-        .section-title {
-            font-size: 1.875rem;
+        .section-subtitle {
+            color: var(--blue-600);
             font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.2em;
+            font-size: 0.85rem;
+            margin-bottom: 0.75rem;
+            display: block;
+        }
+
+        .section-title {
+            font-size: 2rem;
+            font-weight: 800;
             color: var(--gray-900);
             margin-bottom: 1rem;
+            letter-spacing: -0.02em;
         }
 
         .section-divider {
@@ -173,6 +199,15 @@
             height: 4px;
             background: var(--blue-600);
             margin: 0 auto;
+            border-radius: 2px;
+        }
+
+        .section-desc {
+            color: var(--gray-600);
+            font-size: 1.1rem;
+            max-width: 42rem;
+            margin: 1.5rem auto 0;
+            line-height: 1.7;
         }
 
         .service-card {
@@ -370,47 +405,52 @@
     <section class="services-section">
         <div class="container px-content">
             <div class="text-center mb-5 pb-3">
+                <span class="section-subtitle">Dịch Vụ Cốt Lõi</span>
                 <h2 class="section-title">Sản Phẩm Trọng Tâm</h2>
                 <div class="section-divider"></div>
+                <p class="section-desc">
+                    Khám phá các giải pháp công nghệ tiên tiến từ VNPT giúp tối ưu hóa quy trình làm việc và nâng cao hiệu suất cho doanh nghiệp của bạn.
+                </p>
             </div>
 
-            <div class="row g-4">
-                <div class="col-md-6 col-lg-3">
+            <div class="row justify-content-center g-4">
+                <!-- <div class="col-md-6 col-lg-4">
                     <div class="service-card">
                         <div class="service-icon"><i class="fa-regular fa-file-lines"></i></div>
                         <h3>VNPT-CA</h3>
-                        <p>Chữ ký số USB Token truyền thống.</p>
+                        <p>Chữ ký số dạng USB Token truyền thống, đáp ứng yêu cầu về tính pháp lý và bảo mật cho doanh nghiệp.</p>
                         <a href="chitiet.php?id=vnpt-ca" class="service-link">Xem chi tiết <i
                                 class="fa-solid fa-chevron-right ms-1"></i></a>
                     </div>
                 </div>
-                <div class="col-md-6 col-lg-3">
+                <div class="col-md-6 col-lg-4">
                     <div class="service-card">
                         <div class="service-icon"><i class="fa-solid fa-laptop"></i></div>
                         <h3>SmartCA</h3>
-                        <p>Chữ ký số từ xa ký trên thiết bị di động.</p>
+                        <p>Chữ ký số từ xa linh hoạt, cho phép thực hiện ký kết số mọi lúc, mọi nơi ngay trên thiết bị di động.</p>
                         <a href="chitiet.php?id=smartca" class="service-link">Xem chi tiết <i
                                 class="fa-solid fa-chevron-right ms-1"></i></a>
                     </div>
                 </div>
-                <div class="col-md-6 col-lg-3">
+                <div class="col-md-6 col-lg-4">
                     <div class="service-card">
                         <div class="service-icon"><i class="fa-solid fa-shield-check"></i></div>
                         <h3>VNPT Invoice</h3>
-                        <p>Hóa đơn điện tử thông minh, chuẩn TT78.</p>
-                        <a href="chitiet.php?id=vnpt-invoice" class="service-link">Xem chi tiết <i
-                                class="fa-solid fa-chevron-right ms-1"></i></a>
-                    </div>
-                </div>
-                <div class="col-md-6 col-lg-3">
-                    <div class="service-card">
-                        <div class="service-icon"><i class="fa-regular fa-circle-check"></i></div>
-                        <h3>VNPT iBHXH</h3>
-                        <p>Kê khai bảo hiểm xã hội qua mạng.</p>
+                        <p>Hóa đơn điện tử thông minh, tuân thủ chuẩn TT78, giúp tiết kiệm chi phí in ấn và dễ dàng quản lý.</p>
                         <a href="chitiet.php?id=vnpt-ibhxh" class="service-link">Xem chi tiết <i
                                 class="fa-solid fa-chevron-right ms-1"></i></a>
                     </div>
-                </div>
+                </div> -->
+                <?php foreach ($services as $sv): ?>
+                    <div class="col-md-6 col-lg-4">
+                        <div class="service-card">
+                            <div class="service-icon"><i class="<?= htmlspecialchars($sv['icon_css']) ?>"></i></div>
+                            <h3><?= htmlspecialchars($sv['ten_dich_vu']) ?></h3>
+                            <p><?= htmlspecialchars($sv['mo_ta_ngan']) ?></p>
+                            <a href="chitiet.php?slug=<?= $sv['slug_dich_vu'] ?>" class="service-link">Xem chi tiết <i class="fa-solid fa-chevron-right ms-1"></i></a>
+                        </div>
+                    </div>
+                <?php endforeach; ?>
             </div>
         </div>
     </section>
@@ -450,7 +490,7 @@
                         Công nghệ bảo mật hàng đầu, đạt chuẩn quốc tế.
                     </li>
                 </ul>
-                <a href="/lienhe" class="btn-dark">
+                <a href="lienhe.php" class="btn-dark">
                     Đặt lịch gặp tư vấn <i class="fa-solid fa-calendar-check ms-2"></i>
                 </a>
             </div>

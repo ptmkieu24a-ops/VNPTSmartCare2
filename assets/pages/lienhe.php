@@ -1,3 +1,39 @@
+<?php
+require_once '../../config/db_connection.php';
+
+$success = $error = null;
+if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['submit_contact'])) {
+    $ho_ten = trim($_POST['fullname'] ?? '');
+    $so_dien_thoai = trim($_POST['phone'] ?? '');
+    $dich_vu = trim($_POST['service'] ?? '');
+    $noi_dung = trim($_POST['message'] ?? '');
+
+    if (empty($ho_ten) || empty($so_dien_thoai)) {
+        $error = "Vui lòng nhập họ tên và số điện thoại.";
+    } else {
+        $stmt = $conn->prepare("INSERT INTO lien_he (ho_ten, so_dien_thoai, dich_vu_quan_tam, noi_dung) VALUES (?, ?, ?, ?)");
+        $stmt->bind_param("ssss", $ho_ten, $so_dien_thoai, $dich_vu, $noi_dung);
+        if ($stmt->execute()) {
+            $success = "Cảm ơn quý khách! VNPT Bình Thủy sẽ liên hệ lại trong thời gian sớm nhất.";
+        } else {
+            $error = "Có lỗi xảy ra, vui lòng thử lại sau.";
+        }
+        $stmt->close();
+    }
+}
+
+// Lấy danh sách dịch vụ cho dropdown
+$sql = "SELECT ten_dich_vu FROM dich_vu WHERE trang_thai = 1 ORDER BY thu_tu";
+$result = $conn->query($sql);
+$services = [];
+if ($result && $result->num_rows > 0) {
+    while ($row = $result->fetch_assoc()) {
+        $services[] = $row['ten_dich_vu'];
+    }
+}
+
+$selected_service = $_GET['service'] ?? '';
+?>
 <!DOCTYPE html>
 <html lang="vi">
 
@@ -5,6 +41,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
     <title>Liên hệ - VNPT Bình Thủy</title>
+    <link rel="icon" type="images/png" href="../images/logoVNPT.png">
     <!-- Bootstrap 5 CSS -->
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
     <!-- Font Awesome 6 -->
@@ -421,39 +458,21 @@
                 <div class="col-lg-8">
                     <div class="form-card">
                         <h2>Gửi yêu cầu tư vấn</h2>
-                        <form action="#" method="POST">
+                        <?php if ($success): ?><div class="alert alert-success"><?= htmlspecialchars($success) ?></div><?php endif; ?>
+                        <?php if ($error): ?><div class="alert alert-danger"><?= htmlspecialchars($error) ?></div><?php endif; ?>
+                        <form method="POST">
                             <div class="row g-3 mb-3">
-                                <div class="col-md-6">
-                                    <label for="fullname" class="form-label">Họ và tên *</label>
-                                    <input type="text" id="fullname" name="fullname" class="form-control"
-                                        placeholder="Nguyễn Văn A" required>
-                                </div>
-                                <div class="col-md-6">
-                                    <label for="phone" class="form-label">Số điện thoại *</label>
-                                    <input type="tel" id="phone" name="phone" class="form-control"
-                                        placeholder="09xxxxxxxx" required>
-                                </div>
+                                <div class="col-md-6"><label class="form-label">Họ và tên *</label><input type="text" name="fullname" class="form-control" required></div>
+                                <div class="col-md-6"><label class="form-label">Số điện thoại *</label><input type="tel" name="phone" class="form-control" required></div>
                             </div>
-                            <div class="mb-3">
-                                <label for="service" class="form-label">Dịch vụ quan tâm</label>
-                                <select id="service" name="service" class="form-select">
-                                    <option>VNPT-CA (Chữ ký số)</option>
-                                    <option>VNPT Invoice (Hóa đơn điện tử)</option>
-                                    <option>VNPT iBHXH</option>
-                                    <option>Tư vấn tổng thể</option>
-                                </select>
-                            </div>
-                            <div class="mb-4">
-                                <label for="message" class="form-label">Yêu cầu của bạn</label>
-                                <textarea id="message" name="message" class="form-control" rows="4"
-                                    placeholder="Nội dung chi tiết..."></textarea>
-                            </div>
-                            <div class="text-center mt-4">
-                                <button type="submit" class="btn-submit">
-                                    <i class="fa-solid fa-paper-plane"></i>
-                                    <span>Gửi yêu cầu ngay</span>
-                                </button>
-                            </div>
+                            <div class="mb-3"><label class="form-label">Dịch vụ quan tâm</label><select name="service" class="form-select">
+                                    <?php foreach ($services as $sv): ?>
+                                        <option <?= $selected_service === $sv ? 'selected' : '' ?>><?= htmlspecialchars($sv) ?></option>
+                                    <?php endforeach; ?>
+                                    <option <?= $selected_service === 'Tư vấn tổng thể' ? 'selected' : '' ?>>Tư vấn tổng thể</option>
+                                </select></div>
+                            <div class="mb-4"><label class="form-label">Yêu cầu của bạn</label><textarea name="message" class="form-control" rows="4"></textarea></div>
+                            <button type="submit" name="submit_contact" class="btn-submit">Gửi yêu cầu ngay</button>
                         </form>
                     </div>
                 </div>

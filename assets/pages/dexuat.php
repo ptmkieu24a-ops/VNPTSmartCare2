@@ -1,3 +1,18 @@
+<?php
+require_once '../../config/db_connection.php';
+
+// Lấy danh sách dịch vụ để truyền sang JavaScript
+$sql = "SELECT id_dich_vu, ten_dich_vu, slug_dich_vu, mo_ta_ngan, tinh_nang_noi_bat FROM dich_vu WHERE trang_thai = 1";
+$result = $conn->query($sql);
+$services = [];
+if ($result && $result->num_rows > 0) {
+    while ($row = $result->fetch_assoc()) {
+        // Giải mã JSON features nhưng không cần thiết cho JS, cứ để nguyên mảng
+        $row['tinh_nang_noi_bat'] = json_decode($row['tinh_nang_noi_bat'], true) ?: [];
+        $services[] = $row;
+    }
+}
+?>
 <!DOCTYPE html>
 <html lang="vi">
 
@@ -5,6 +20,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
     <title>Tư vấn Online - VNPT Bình Thủy</title>
+    <link rel="icon" type="images/png" href="../images/logoVNPT.png">
     <!-- Bootstrap 5 CSS -->
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
     <!-- Font Awesome 6 -->
@@ -318,100 +334,77 @@
     <!-- Footer -->
     <?php include("footer.html"); ?>
     <script>
+        window.SERVICES = <?= json_encode($services) ?>;
         (function() {
-            // Dữ liệu câu hỏi
-            const QUESTIONS = [{
-                    id: 1,
-                    text: "Mục đích chính của quý khách khi tìm kiếm dịch vụ là gì?",
+            // Định nghĩa các câu hỏi
+            const QUESTIONS = {
+                purpose: {
+                    text: "Quý khách đang quan tâm đến dịch vụ nào?",
                     options: [{
-                            label: "Khai thuế, bảo hiểm, hải quan",
-                            value: "tax",
-                            type: "ca"
+                            label: "Chữ ký số (Khai thuế, hải quan, hợp đồng...)",
+                            value: "signature"
                         },
                         {
-                            label: "Xuất hóa đơn bán hàng cho khách",
-                            value: "selling",
-                            type: "invoice"
+                            label: "Hóa đơn điện tử (Xuất hóa đơn bán hàng)",
+                            value: "invoice"
                         },
                         {
-                            label: "Ký kết hợp đồng điện tử linh hoạt",
-                            value: "contract",
-                            type: "smartca"
-                        },
-                        {
-                            label: "Cần tích hợp đầy đủ hệ sinh thái số",
-                            value: "full",
-                            type: "all"
+                            label: "Cần tích hợp cả Chữ ký số và Hóa đơn điện tử",
+                            value: "both"
                         }
                     ]
                 },
-                {
-                    id: 2,
-                    text: "Quý khách có thường xuyên phải di chuyển khi làm việc không?",
+                sig_type: {
+                    text: "Quý khách ưu tiên hình thức ký số nào?",
                     options: [{
-                            label: "Có, thường xuyên ký hồ sơ ngoài văn phòng",
-                            value: "yes",
-                            type: "smartca"
+                            label: "Sử dụng USB Token (Cắm vào máy tính, độ ổn định cao)",
+                            value: "token"
                         },
                         {
-                            label: "Ít, chủ yếu làm việc tại máy tính văn phòng",
-                            value: "no",
-                            type: "ca"
+                            label: "Ký từ xa SmartCA (Linh hoạt trên điện thoại, không cần mang theo thiết bị)",
+                            value: "remote"
                         }
                     ]
                 },
-                {
-                    id: 3,
-                    text: "Lĩnh vực hoạt động chính của doanh nghiệp quý khách?",
+                sig_user: {
+                    text: "Đối tượng sử dụng chữ ký số là ai?",
                     options: [{
-                            label: "Sản xuất, thương mại dịch vụ",
-                            value: "trade",
-                            type: "invoice"
+                            label: "Cá nhân / Hộ kinh doanh",
+                            value: "personal"
                         },
                         {
-                            label: "Hộ kinh doanh cá thể",
-                            value: "household",
-                            type: "ca"
+                            label: "Tổ chức / Doanh nghiệp",
+                            value: "enterprise"
+                        }
+                    ]
+                },
+                invoice_amount: {
+                    text: "Ước tính số lượng hóa đơn sử dụng trong 1 năm?",
+                    options: [{
+                            label: "Dưới 500 hóa đơn",
+                            value: "tier1"
                         },
                         {
-                            label: "Tổ chức hành chính sự nghiệp",
-                            value: "state",
-                            type: "all"
+                            label: "Từ 500 đến 1.000 hóa đơn",
+                            value: "tier2"
+                        },
+                        {
+                            label: "Từ 1.000 đến 5.000 hóa đơn",
+                            value: "tier3"
+                        },
+                        {
+                            label: "Trên 5.000 hóa đơn",
+                            value: "tier4"
                         }
                     ]
                 }
-            ];
+            };
 
-            // Dữ liệu dịch vụ mẫu (mô phỏng SERVICES từ React)
-            const SERVICES = [{
-                    id: 'vnpt-ca',
-                    name: 'VNPT-CA',
-                    description: 'Chữ ký số USB Token truyền thống, bảo mật cao, phù hợp với doanh nghiệp cần ký kết hồ sơ thuế, bảo hiểm.',
-                    features: ['Bảo mật tuyệt đối với USB Token', 'Tương thích mọi hệ thống thuế, BHXH', 'Hỗ trợ cài đặt tận nơi', 'Miễn phí đổi token khi hết hạn']
-                },
-                {
-                    id: 'smartca',
-                    name: 'SmartCA',
-                    description: 'Chữ ký số từ xa không cần USB, ký ngay trên điện thoại. Linh hoạt cho người hay di chuyển.',
-                    features: ['Ký mọi lúc mọi nơi qua app', 'Không cần thiết bị vật lý', 'Đáp ứng chuẩn eIDAS', 'Tích hợp sẵn với VNPT Invoice']
-                },
-                {
-                    id: 'vnpt-invoice',
-                    name: 'VNPT Invoice',
-                    description: 'Hóa đơn điện tử thông minh, chuẩn TT78, giúp doanh nghiệp tiết kiệm thời gian và chi phí.',
-                    features: ['Phát hành hóa đơn chỉ 1 giây', 'Tra cứu và quản lý tập trung', 'Tự động gửi email cho khách', 'Kết nối trực tiếp với cơ quan thuế']
-                },
-                {
-                    id: 'vnpt-ibhxh',
-                    name: 'VNPT iBHXH',
-                    description: 'Kê khai bảo hiểm xã hội điện tử đơn giản, chính xác, giảm thiểu sai sót thủ tục hành chính.',
-                    features: ['Kê khai trực tuyến 24/7', 'Tự động đồng bộ dữ liệu lao động', 'Cảnh báo sai lệch hồ sơ', 'Bảo mật dữ liệu tuyệt đối']
-                }
-            ];
+            const SERVICES = window.SERVICES || [];
 
             // State
-            let currentStep = 0;
-            let answers = [];
+            let answers = {};
+            let questionHistory = ['purpose'];
             let isFinished = false;
 
             const surveyContainer = document.getElementById('surveyContainer');
@@ -423,15 +416,51 @@
             const resultCards = document.getElementById('resultCards');
             const resetButton = document.getElementById('resetButton');
 
-            // Render câu hỏi hiện tại
-            function renderQuestion() {
-                if (currentStep >= QUESTIONS.length) return;
-                const q = QUESTIONS[currentStep];
+            function getNextQuestionId() {
+                const purpose = answers['purpose'];
+                const sigType = answers['sig_type'];
+                const sigUser = answers['sig_user'];
+                const invoiceAmount = answers['invoice_amount'];
+
+                if (!purpose) return 'purpose';
+
+                if (purpose === 'signature') {
+                    if (!sigType) return 'sig_type';
+                    if (!sigUser) return 'sig_user';
+                    return null;
+                }
+
+                if (purpose === 'invoice') {
+                    if (!invoiceAmount) return 'invoice_amount';
+                    return null;
+                }
+
+                if (purpose === 'both') {
+                    if (!sigType) return 'sig_type';
+                    if (!sigUser) return 'sig_user';
+                    if (!invoiceAmount) return 'invoice_amount';
+                    return null;
+                }
+
+                return null;
+            }
+
+            function getExpectedTotalSteps() {
+                const purpose = answers['purpose'];
+                if (!purpose) return 3;
+                if (purpose === 'signature') return 3;
+                if (purpose === 'invoice') return 2;
+                if (purpose === 'both') return 4;
+                return 3;
+            }
+
+            function renderQuestion(questionId) {
+                const q = QUESTIONS[questionId];
                 let html = `<h2 class="question-text">${q.text}</h2><div class="d-grid gap-3">`;
-                q.options.forEach((opt, idx) => {
-                    const isSelected = answers[currentStep] === opt.value ? 'selected' : '';
+                q.options.forEach(opt => {
+                    const isSelected = answers[questionId] === opt.value ? 'selected' : '';
                     html += `
-            <button class="option-btn ${isSelected}" data-value="${opt.value}" data-type="${opt.type}">
+            <button class="option-btn ${isSelected}" data-value="${opt.value}">
               <span>${opt.label}</span>
               <i class="fa-solid fa-chevron-right"></i>
             </button>
@@ -439,61 +468,116 @@
                 });
                 html += '</div>';
                 questionArea.innerHTML = html;
-                // Thêm class animation
                 questionArea.classList.add('fade-in');
                 setTimeout(() => questionArea.classList.remove('fade-in'), 300);
 
-                // Gắn sự kiện cho các nút option
                 document.querySelectorAll('.option-btn').forEach(btn => {
                     btn.addEventListener('click', function() {
-                        const value = this.dataset.value;
-                        const type = this.dataset.type;
-                        handleSelect(value, type);
+                        handleSelect(questionId, this.dataset.value);
                     });
                 });
 
-                // Cập nhật progress bar
-                const progressPercent = ((currentStep + 1) / QUESTIONS.length) * 100;
-                progressBar.style.width = progressPercent + '%';
-
-                // Hiển thị nút "Xong" nếu là bước cuối và đã trả lời đủ
-                if (currentStep === QUESTIONS.length - 1 && answers.length === QUESTIONS.length) {
-                    finishButtonContainer.style.display = 'block';
-                } else {
-                    finishButtonContainer.style.display = 'none';
-                }
+                const expectedSteps = getExpectedTotalSteps();
+                const answeredSteps = questionHistory.indexOf(questionId);
+                const progressPercent = (answeredSteps / expectedSteps) * 100;
+                progressBar.style.width = Math.max(0, Math.min(progressPercent, 95)) + '%';
+                finishButtonContainer.style.display = 'none';
             }
 
-            function handleSelect(value, type) {
-                // Cập nhật câu trả lời cho bước hiện tại (nếu chưa có thì thêm, nếu có thì ghi đè)
-                if (answers.length <= currentStep) {
-                    answers.push(value);
-                } else {
-                    answers[currentStep] = value;
+            function handleSelect(questionId, value) {
+                answers[questionId] = value;
+
+                document.querySelectorAll('.option-btn').forEach(btn => {
+                    if (btn.dataset.value === value) {
+                        btn.classList.add('selected');
+                    } else {
+                        btn.classList.remove('selected');
+                    }
+                });
+
+                // Nếu người dùng chọn lại mục đích ban đầu, reset lại toàn bộ state tiến trình
+                if (questionId === 'purpose') {
+                    answers = {
+                        purpose: value
+                    };
+                    questionHistory = ['purpose'];
                 }
 
-                // Nếu chưa phải bước cuối, tự động chuyển
-                if (currentStep < QUESTIONS.length - 1) {
-                    currentStep++;
-                    renderQuestion();
+                const nextId = getNextQuestionId();
+                if (nextId) {
+                    if (questionHistory[questionHistory.length - 1] !== nextId) {
+                        questionHistory.push(nextId);
+                    }
+                    setTimeout(() => renderQuestion(nextId), 300);
                 } else {
-                    // Ở bước cuối, không render lại toàn bộ để tránh mất hiệu ứng (flicker)
-                    document.querySelectorAll('.option-btn').forEach(btn => {
-                        if (btn.dataset.value === value) {
-                            btn.classList.add('selected');
-                        } else {
-                            btn.classList.remove('selected');
-                        }
-                    });
+                    progressBar.style.width = '100%';
                     finishButtonContainer.style.display = 'block';
                 }
             }
 
             function finishQuiz() {
-                // Chọn ngẫu nhiên 2 dịch vụ để đề xuất (mô phỏng logic)
-                const shuffled = [...SERVICES].sort(() => 0.5 - Math.random());
-                const recommended = shuffled.slice(0, 2);
-                displayResult(recommended);
+                const purpose = answers['purpose'];
+                const sigType = answers['sig_type'];
+                const sigUser = answers['sig_user'];
+                const invoiceAmount = answers['invoice_amount'];
+
+                let recommendations = [];
+                const getService = (slug) => SERVICES.find(s => s.slug_dich_vu === slug);
+
+                if (purpose === 'signature' || purpose === 'both') {
+                    if (sigType === 'token') {
+                        const s = getService('vnpt-ca');
+                        if (s) {
+                            let note = sigUser === 'personal' ?
+                                'Gợi ý: Gói VNPT-CA 1-3 năm dành cho Cá nhân (giá từ 810.000 VNĐ)' :
+                                'Gợi ý: Gói VNPT-CA 1-3 năm dành cho Doanh nghiệp/Tổ chức (giá từ 1.792.000 VNĐ)';
+                            recommendations.push({
+                                ...s,
+                                suggestion: note
+                            });
+                        }
+                    } else if (sigType === 'remote') {
+                        const s = getService('smartca');
+                        if (s) {
+                            let note = sigUser === 'personal' ?
+                                'Gợi ý: Gói SmartCA Cá nhân cơ bản (giá từ 220.000 VNĐ/năm)' :
+                                'Gợi ý: Gói SmartCA Doanh nghiệp cơ bản/nâng cao (giá từ 1.273.000 VNĐ/năm)';
+                            recommendations.push({
+                                ...s,
+                                suggestion: note
+                            });
+                        }
+                    }
+                }
+
+                if (purpose === 'invoice' || purpose === 'both') {
+                    const s = getService('vnpt-invoice');
+                    if (s) {
+                        let note = '';
+                        if (invoiceAmount === 'tier1') note = 'Gợi ý: Gói hóa đơn HD300 (421.000 VNĐ) hoặc HD500 (589.000 VNĐ)';
+                        else if (invoiceAmount === 'tier2') note = 'Gợi ý: Gói hóa đơn HD1.000 (940.000 VNĐ)';
+                        else if (invoiceAmount === 'tier3') note = 'Gợi ý: Gói hóa đơn HD2.000 (1.404.000 VNĐ) hoặc HD5.000 (3.018.000 VNĐ)';
+                        else if (invoiceAmount === 'tier4') note = 'Gợi ý: Gói hóa đơn HD10.000 (5.054.000 VNĐ) hoặc liên hệ báo giá riêng';
+
+                        if (purpose === 'both') {
+                            note += ' - Dễ dàng kết nối với chữ ký số phía trên để xuất hóa đơn.';
+                        }
+                        recommendations.push({
+                            ...s,
+                            suggestion: note
+                        });
+                    }
+                }
+
+                // Fallback nếu không có kết quả hợp lệ nào (an toàn)
+                if (recommendations.length === 0) {
+                    recommendations = SERVICES.slice(0, 2).map(s => ({
+                        ...s,
+                        suggestion: 'Liên hệ với chúng tôi để được tư vấn gói cước phù hợp nhất'
+                    }));
+                }
+
+                displayResult(recommendations);
             }
 
             function displayResult(services) {
@@ -503,21 +587,24 @@
 
                 let cardsHtml = '';
                 services.forEach(service => {
-                    const features = service.features.slice(0, 3);
+                    const features = service.tinh_nang_noi_bat.slice(0, 3);
+                    const suggestionHtml = service.suggestion ? `<div class="mt-3 p-2 bg-light rounded border border-warning text-dark small fw-bold"><i class="fa-solid fa-lightbulb text-warning me-1"></i> ${service.suggestion}</div>` : '';
+
                     cardsHtml += `
             <div class="col-md-6">
               <div class="result-service-card">
                 <div class="service-header">
-                  <h3>${service.name}</h3>
+                  <h3>${service.ten_dich_vu}</h3>
                 </div>
                 <div class="service-body">
-                  <p>${service.description}</p>
+                  <p>${service.mo_ta_ngan}</p>
                   <ul class="feature-list">
                     ${features.map(f => `<li><i class="fa-solid fa-circle-check"></i><span>${f}</span></li>`).join('')}
                   </ul>
-                  <div class="service-footer">
-                    <a href="chitiet.php?id=${service.id}" class="detail-link">Chi tiết <i class="fa-solid fa-arrow-right ms-1"></i></a>
-                    <button class="btn-register">ĐĂNG KÝ</button>
+                  ${suggestionHtml}
+                  <div class="service-footer mt-auto">
+                    <a href="chitiet.php?slug=${service.slug_dich_vu}" class="detail-link">Chi tiết <i class="fa-solid fa-arrow-right ms-1"></i></a>
+                    <a href="lienhe.php?service=${encodeURIComponent(service.ten_dich_vu)}" class="btn-register text-decoration-none d-inline-flex align-items-center justify-content-center">ĐĂNG KÝ</a>
                   </div>
                 </div>
               </div>
@@ -528,14 +615,14 @@
             }
 
             function resetSurvey() {
-                currentStep = 0;
-                answers = [];
+                answers = {};
+                questionHistory = ['purpose'];
                 isFinished = false;
                 surveyContainer.style.display = 'block';
                 resultContainer.style.display = 'none';
                 progressBar.style.width = '0%';
                 finishButtonContainer.style.display = 'none';
-                renderQuestion();
+                renderQuestion('purpose');
             }
 
             // Sự kiện nút hoàn thành
@@ -545,7 +632,7 @@
             resetButton.addEventListener('click', resetSurvey);
 
             // Khởi tạo
-            renderQuestion();
+            renderQuestion('purpose');
         })();
     </script>
 

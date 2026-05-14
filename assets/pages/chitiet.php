@@ -1,3 +1,31 @@
+<?php
+require_once '../../config/db_connection.php';
+
+// Lấy thông tin dịch vụ
+$slug = $_GET['slug'] ?? '';
+$stmt = $conn->prepare("SELECT * FROM dich_vu WHERE slug_dich_vu = ? AND trang_thai = 1");
+$stmt->bind_param("s", $slug);
+$stmt->execute();
+$result = $stmt->get_result();
+$service = $result->fetch_assoc();
+
+if (!$service) {
+    header('Location: trangchu.php');
+    exit;
+}
+
+// Lấy gói cước
+$stmtPrice = $conn->prepare("SELECT * FROM goi_cuoc WHERE id_dich_vu = ? AND trang_thai = 1 ORDER BY thu_tu ASC");
+$stmtPrice->bind_param("i", $service['id_dich_vu']);
+$stmtPrice->execute();
+$priceResult = $stmtPrice->get_result();
+$pricing = [];
+while ($row = $priceResult->fetch_assoc()) {
+    $pricing[] = $row;
+}
+
+$features = json_decode($service['tinh_nang_noi_bat'], true) ?: [];
+?>
 <!DOCTYPE html>
 <html lang="vi">
 
@@ -5,6 +33,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
     <title>Chi tiết dịch vụ - VNPT Bình Thủy</title>
+    <link rel="icon" type="images/png" href="../images/logoVNPT.png">
     <!-- Bootstrap 5 CSS -->
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
     <!-- Font Awesome 6 -->
@@ -252,7 +281,7 @@
     <?php include("header.html"); ?>
 
     <main class="page-container">
-        <div class="container" style="max-width: 1200px;">
+        <div class="container px-content">
             <!-- Nút quay lại -->
             <a href="javascript:history.back()" class="back-link">
                 <i class="fa-solid fa-arrow-left"></i> Quay lại
@@ -262,14 +291,68 @@
                 <!-- Cột trái: nội dung -->
                 <div class="col-lg-7 content-left">
                     <div id="serviceContent">
-                        <!-- Sẽ được đổ bằng JavaScript -->
+                        <div class="badge-trust">
+                            <i class="fa-solid fa-shield-check"></i> Dịch vụ VNPT chính hãng
+                        </div>
+                        <h1 class="service-title"><?= htmlspecialchars($service['ten_dich_vu']) ?></h1>
+                        <div class="service-description">
+                            <?= nl2br(htmlspecialchars($service['mo_ta_chi_tiet'])) ?>
+                        </div>
+
+                        <h3 class="h5 fw-bold mb-4">Tính năng nổi bật</h3>
+                        <div class="d-flex flex-column gap-3 mb-5">
+                            <?php foreach ($features as $feature): ?>
+                                <div class="feature-item">
+                                    <div class="check-badge"><i class="fa-solid fa-check"></i></div>
+                                    <span><?= htmlspecialchars($feature) ?></span>
+                                </div>
+                            <?php endforeach; ?>
+                        </div>
+
+                        <div class="commitment-card">
+                            <h3><i class="fa-solid fa-handshake-angle"></i> Cam kết từ VNPT</h3>
+                            <ul class="commitment-list">
+                                <li><i class="fa-regular fa-circle-check text-success"></i> Hỗ trợ kỹ thuật 24/7</li>
+                                <li><i class="fa-regular fa-circle-check text-success"></i> Triển khai nhanh chóng</li>
+                                <li><i class="fa-regular fa-circle-check text-success"></i> Bảo mật dữ liệu tuyệt đối</li>
+                            </ul>
+                        </div>
                     </div>
                 </div>
 
                 <!-- Cột phải: bảng giá & đăng ký -->
                 <div class="col-lg-5 content-right">
                     <div id="pricingContent">
-                        <!-- Sẽ được đổ bằng JavaScript -->
+                        <div class="pricing-card">
+                            <div class="pricing-header">
+                                <h3>Bảng giá dịch vụ</h3>
+                            </div>
+                            <div class="pricing-body">
+                                <?php if (empty($pricing)): ?>
+                                    <p class="text-center text-muted">Vui lòng liên hệ để nhận báo giá.</p>
+                                <?php else: ?>
+                                    <?php foreach ($pricing as $price): ?>
+                                        <div class="pricing-row">
+                                            <div>
+                                                <div class="duration"><?= htmlspecialchars($price['ten_goi']) ?></div>
+                                                <div class="small opacity-75"><?= htmlspecialchars($price['thoi_han']) ?></div>
+                                            </div>
+                                            <div class="price">
+                                                <?= $price['gia_niem_yet'] ? number_format($price['gia_niem_yet'], 0, ',', '.') . ' ' . htmlspecialchars($price['don_vi_tinh']) : 'Liên hệ' ?>
+                                            </div>
+                                        </div>
+                                    <?php endforeach; ?>
+                                <?php endif; ?>
+                            </div>
+                        </div>
+
+                        <div class="register-box">
+                            <p>Cần tư vấn gói cước phù hợp?</p>
+                            <a href="lienhe.php?service=<?= urlencode($service['ten_dich_vu']) ?>" class="btn-register-now text-decoration-none">
+                                Đăng ký tư vấn ngay <i class="fa-solid fa-arrow-right"></i>
+                            </a>
+                            <div class="note-text">Hoàn toàn miễn phí</div>
+                        </div>
                     </div>
                 </div>
             </div>
@@ -279,179 +362,6 @@
     <?php include("footer.html"); ?>
     <!-- Bootstrap JS -->
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
-
-    <script>
-        (function() {
-            // Dữ liệu dịch vụ (mô phỏng SERVICES từ React)
-            const SERVICES = [{
-                    id: 'vnpt-ca',
-                    name: 'VNPT-CA',
-                    description: 'Chữ ký số USB Token truyền thống, bảo mật cao, phù hợp với doanh nghiệp cần ký kết hồ sơ thuế, bảo hiểm.',
-                    features: [
-                        'Bảo mật tuyệt đối với USB Token',
-                        'Tương thích mọi hệ thống thuế, BHXH',
-                        'Hỗ trợ cài đặt tận nơi',
-                        'Miễn phí đổi token khi hết hạn'
-                    ],
-                    pricing: [{
-                            duration: '1 năm',
-                            price: '1.200.000đ'
-                        },
-                        {
-                            duration: '2 năm',
-                            price: '2.000.000đ'
-                        },
-                        {
-                            duration: '3 năm',
-                            price: '2.800.000đ'
-                        }
-                    ]
-                },
-                {
-                    id: 'smartca',
-                    name: 'SmartCA',
-                    description: 'Chữ ký số từ xa không cần USB, ký ngay trên điện thoại. Linh hoạt cho người hay di chuyển, tiết kiệm thời gian.',
-                    features: [
-                        'Ký mọi lúc mọi nơi qua app',
-                        'Không cần thiết bị vật lý',
-                        'Đáp ứng chuẩn eIDAS',
-                        'Tích hợp sẵn với VNPT Invoice'
-                    ],
-                    pricing: [{
-                            duration: '1 năm',
-                            price: '900.000đ'
-                        },
-                        {
-                            duration: '2 năm',
-                            price: '1.600.000đ'
-                        }
-                    ]
-                },
-                {
-                    id: 'vnpt-invoice',
-                    name: 'VNPT Invoice',
-                    description: 'Hóa đơn điện tử thông minh, chuẩn TT78, giúp doanh nghiệp tiết kiệm thời gian và chi phí, dễ dàng quản lý.',
-                    features: [
-                        'Phát hành hóa đơn chỉ 1 giây',
-                        'Tra cứu và quản lý tập trung',
-                        'Tự động gửi email cho khách',
-                        'Kết nối trực tiếp với cơ quan thuế'
-                    ],
-                    pricing: [{
-                            duration: 'Gói cơ bản',
-                            price: '500.000đ/tháng'
-                        },
-                        {
-                            duration: 'Gói cao cấp',
-                            price: '1.200.000đ/tháng'
-                        }
-                    ]
-                },
-                {
-                    id: 'vnpt-ibhxh',
-                    name: 'VNPT iBHXH',
-                    description: 'Kê khai bảo hiểm xã hội điện tử đơn giản, chính xác, giảm thiểu sai sót thủ tục hành chính cho doanh nghiệp.',
-                    features: [
-                        'Kê khai trực tuyến 24/7',
-                        'Tự động đồng bộ dữ liệu lao động',
-                        'Cảnh báo sai lệch hồ sơ',
-                        'Bảo mật dữ liệu tuyệt đối'
-                    ],
-                    pricing: [{
-                            duration: '1 năm',
-                            price: '600.000đ'
-                        },
-                        {
-                            duration: '2 năm',
-                            price: '1.000.000đ'
-                        }
-                    ]
-                }
-            ];
-
-            // Lấy id từ query string (ví dụ ?id=vnpt-ca)
-            const params = new URLSearchParams(window.location.search);
-            const serviceId = params.get('id');
-
-            // Tìm dịch vụ
-            const service = SERVICES.find(s => s.id === serviceId || (serviceId && s.id.includes(serviceId)));
-
-            // Nếu không tìm thấy, điều hướng về trang chủ
-            if (!service) {
-                window.location.href = 'trangchu.php';
-                return;
-            }
-
-            // Render nội dung bên trái
-            const serviceContent = document.getElementById('serviceContent');
-            serviceContent.innerHTML = `
-                <div>
-                    <div class="badge-trust">
-                        <i class="fa-solid fa-star" style="font-size: 0.7rem;"></i>
-                        <span>DỊCH VỤ TIN DÙNG</span>
-                    </div>
-                    <h1 class="service-title">${service.name}</h1>
-                </div>
-                <p class="service-description">${service.description}</p>
-                <div class="row g-3 mb-4">
-                    ${service.features.map(f => `
-                        <div class="col-sm-6">
-                            <div class="feature-item">
-                                <div class="check-badge">
-                                    <i class="fa-solid fa-circle-check"></i>
-                                </div>
-                                <span>${f}</span>
-                            </div>
-                        </div>
-                    `).join('')}
-                </div>
-                <div class="commitment-card">
-                    <h3>
-                        <i class="fa-solid fa-shield-halved" style="color: #60a5fa;"></i>
-                        Cam kết dịch vụ
-                    </h3>
-                    <ul class="commitment-list">
-                        <li>
-                            <i class="fa-solid fa-bolt" style="color: #facc15;"></i>
-                            <span>Kích hoạt nhanh chóng trong vòng 30 phút.</span>
-                        </li>
-                        <li>
-                            <i class="fa-solid fa-shield-check" style="color: #4ade80;"></i>
-                            <span>Hỗ trợ hồ sơ tận nơi, miễn phí công cài đặt.</span>
-                        </li>
-                    </ul>
-                </div>
-            `;
-
-            // Render bảng giá và form đăng ký
-            const pricingContent = document.getElementById('pricingContent');
-            pricingContent.innerHTML = `
-                <div class="pricing-card">
-                    <div class="pricing-header">
-                        <h3>Bảng giá tham khảo</h3>
-                    </div>
-                    <div class="pricing-body">
-                        <div class="mb-3">
-                            ${service.pricing.map(p => `
-                                <div class="pricing-row">
-                                    <span class="duration">${p.duration}</span>
-                                    <span class="price">${p.price}</span>
-                                </div>
-                            `).join('')}
-                        </div>
-                        <div class="register-box">
-                            <p>Quý khách cần báo giá chi tiết?</p>
-                            <button class="btn-register-now" onclick="alert('Chức năng đăng ký sẽ được gửi đến VNPT. (Demo)')">
-                                <i class="fa-solid fa-phone"></i>
-                                <span>Đăng ký ngay</span>
-                            </button>
-                            <div class="note-text">VNPT sẽ liên hệ trong 5 phút</div>
-                        </div>
-                    </div>
-                </div>
-            `;
-        })();
-    </script>
 </body>
 
 </html>
