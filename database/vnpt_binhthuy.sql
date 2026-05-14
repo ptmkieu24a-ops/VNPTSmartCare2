@@ -3,7 +3,7 @@
 -- https://www.phpmyadmin.net/
 --
 -- Máy chủ: 127.0.0.1
--- Thời gian đã tạo: Th5 14, 2026 lúc 05:33 PM
+-- Thời gian đã tạo: Th5 14, 2026 lúc 07:38 PM
 -- Phiên bản máy phục vụ: 10.4.32-MariaDB
 -- Phiên bản PHP: 8.2.12
 
@@ -43,28 +43,6 @@ CREATE TABLE `danh_muc_dich_vu` (
 INSERT INTO `danh_muc_dich_vu` (`id_danh_muc`, `ten_danh_muc`, `slug_danh_muc`, `mo_ta_ngan`, `thu_tu_hien_thi`, `trang_thai`) VALUES
 (1, 'Chữ ký số', 'chu-ky-so', 'Các giải pháp chữ ký số VNPT-CA và SmartCA', 1, 1),
 (2, 'Hóa đơn điện tử', 'hoa-don-dien-tu', 'Giải pháp hóa đơn điện tử VNPT Invoice', 2, 1);
-
--- --------------------------------------------------------
-
---
--- Cấu trúc bảng cho bảng `danh_sach_cau_hoi`
---
-
-CREATE TABLE `danh_sach_cau_hoi` (
-  `id_cau_hoi` int(11) NOT NULL,
-  `noi_dung_cau_hoi` text NOT NULL,
-  `thu_tu` int(11) DEFAULT 0,
-  `trang_thai` tinyint(1) DEFAULT 1
-) ENGINE=InnoDB DEFAULT CHARSET=utf8 COLLATE=utf8_unicode_ci;
-
---
--- Đang đổ dữ liệu cho bảng `danh_sach_cau_hoi`
---
-
-INSERT INTO `danh_sach_cau_hoi` (`id_cau_hoi`, `noi_dung_cau_hoi`, `thu_tu`, `trang_thai`) VALUES
-(1, 'Mục đích chính của quý khách khi tìm kiếm dịch vụ là gì?', 1, 1),
-(2, 'Quý khách có thường xuyên phải di chuyển khi làm việc không?', 2, 1),
-(3, 'Lĩnh vực hoạt động chính của doanh nghiệp quý khách?', 3, 1);
 
 -- --------------------------------------------------------
 
@@ -160,36 +138,6 @@ CREATE TABLE `lien_he` (
   `ngay_tao` datetime DEFAULT current_timestamp()
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8 COLLATE=utf8_unicode_ci;
 
--- --------------------------------------------------------
-
---
--- Cấu trúc bảng cho bảng `lua_chon_cau_hoi`
---
-
-CREATE TABLE `lua_chon_cau_hoi` (
-  `id_lua_chon` int(11) NOT NULL,
-  `id_cau_hoi` int(11) NOT NULL,
-  `noi_dung_lua_chon` varchar(255) NOT NULL,
-  `gia_tri_lua_chon` varchar(50) NOT NULL,
-  `dich_vu_goi_y` varchar(50) DEFAULT NULL,
-  `thu_tu` int(11) DEFAULT 0
-) ENGINE=InnoDB DEFAULT CHARSET=utf8 COLLATE=utf8_unicode_ci;
-
---
--- Đang đổ dữ liệu cho bảng `lua_chon_cau_hoi`
---
-
-INSERT INTO `lua_chon_cau_hoi` (`id_lua_chon`, `id_cau_hoi`, `noi_dung_lua_chon`, `gia_tri_lua_chon`, `dich_vu_goi_y`, `thu_tu`) VALUES
-(1, 1, 'Khai thuế, bảo hiểm, hải quan', 'tax', 'ca', 1),
-(2, 1, 'Xuất hóa đơn bán hàng cho khách', 'selling', 'invoice', 2),
-(3, 1, 'Ký kết hợp đồng điện tử linh hoạt', 'contract', 'smartca', 3),
-(4, 1, 'Cần tích hợp đầy đủ hệ sinh thái số', 'full', 'all', 4),
-(5, 2, 'Có, thường xuyên ký hồ sơ ngoài văn phòng', 'yes', 'smartca', 1),
-(6, 2, 'Ít, chủ yếu làm việc tại máy tính văn phòng', 'no', 'ca', 2),
-(7, 3, 'Sản xuất, thương mại dịch vụ', 'trade', 'invoice', 1),
-(8, 3, 'Hộ kinh doanh cá thể', 'household', 'ca', 2),
-(9, 3, 'Tổ chức hành chính sự nghiệp', 'state', 'all', 3);
-
 --
 -- Chỉ mục cho các bảng đã đổ
 --
@@ -199,12 +147,6 @@ INSERT INTO `lua_chon_cau_hoi` (`id_lua_chon`, `id_cau_hoi`, `noi_dung_lua_chon`
 --
 ALTER TABLE `danh_muc_dich_vu`
   ADD PRIMARY KEY (`id_danh_muc`);
-
---
--- Chỉ mục cho bảng `danh_sach_cau_hoi`
---
-ALTER TABLE `danh_sach_cau_hoi`
-  ADD PRIMARY KEY (`id_cau_hoi`);
 
 --
 -- Chỉ mục cho bảng `dich_vu`
@@ -227,13 +169,6 @@ ALTER TABLE `lien_he`
   ADD PRIMARY KEY (`id_lien_he`);
 
 --
--- Chỉ mục cho bảng `lua_chon_cau_hoi`
---
-ALTER TABLE `lua_chon_cau_hoi`
-  ADD PRIMARY KEY (`id_lua_chon`),
-  ADD KEY `id_cau_hoi` (`id_cau_hoi`);
-
---
 -- AUTO_INCREMENT cho các bảng đã đổ
 --
 
@@ -242,12 +177,6 @@ ALTER TABLE `lua_chon_cau_hoi`
 --
 ALTER TABLE `danh_muc_dich_vu`
   MODIFY `id_danh_muc` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=3;
-
---
--- AUTO_INCREMENT cho bảng `danh_sach_cau_hoi`
---
-ALTER TABLE `danh_sach_cau_hoi`
-  MODIFY `id_cau_hoi` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=4;
 
 --
 -- AUTO_INCREMENT cho bảng `dich_vu`
@@ -268,12 +197,6 @@ ALTER TABLE `lien_he`
   MODIFY `id_lien_he` int(11) NOT NULL AUTO_INCREMENT;
 
 --
--- AUTO_INCREMENT cho bảng `lua_chon_cau_hoi`
---
-ALTER TABLE `lua_chon_cau_hoi`
-  MODIFY `id_lua_chon` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=10;
-
---
 -- Các ràng buộc cho các bảng đã đổ
 --
 
@@ -288,12 +211,6 @@ ALTER TABLE `dich_vu`
 --
 ALTER TABLE `goi_cuoc`
   ADD CONSTRAINT `goi_cuoc_ibfk_1` FOREIGN KEY (`id_dich_vu`) REFERENCES `dich_vu` (`id_dich_vu`) ON DELETE CASCADE;
-
---
--- Các ràng buộc cho bảng `lua_chon_cau_hoi`
---
-ALTER TABLE `lua_chon_cau_hoi`
-  ADD CONSTRAINT `lua_chon_cau_hoi_ibfk_1` FOREIGN KEY (`id_cau_hoi`) REFERENCES `danh_sach_cau_hoi` (`id_cau_hoi`) ON DELETE CASCADE;
 COMMIT;
 
 /*!40101 SET CHARACTER_SET_CLIENT=@OLD_CHARACTER_SET_CLIENT */;
