@@ -1,5 +1,5 @@
 <?php
-require_once '../../config/db_connection.php';
+require_once 'config/db_connection.php';
 
 // Lấy danh sách dịch vụ
 $truy_van_sql = "SELECT id_dich_vu, ten_dich_vu, slug_dich_vu, mo_ta_ngan, tinh_nang_noi_bat FROM dich_vu WHERE trang_thai = 1";
@@ -159,12 +159,12 @@ if ($da_hoan_thanh) {
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
     <title>Tư vấn Online - VNPT Bình Thủy</title>
-    <link rel="icon" type="images/png" href="../images/logoVNPT.png">
+    <link rel="icon" type="images/png" href="assets/images/logoVNPT.png">
     <!-- Bootstrap 5 CSS -->
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
     <!-- Font Awesome 6 -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="assets/css/style.css">
     <style>
         /* ========== Tư vấn Online ========== */
         .main-container {
@@ -417,7 +417,7 @@ if ($da_hoan_thanh) {
 
 <body>
     <!-- Header -->
-    <?php include("header.html"); ?>
+    <?php include("assets/pages/header.html"); ?>
 
     <main class="main-container">
         <div class="container" style="max-width: 900px;">
@@ -533,7 +533,7 @@ if ($da_hoan_thanh) {
         </div>
     </main>
     <!-- Footer -->
-    <?php include("footer.html"); ?>
+    <?php include("assets/pages/footer.html"); ?>
 
     <!-- Bootstrap JS -->
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>

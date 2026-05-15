@@ -1,5 +1,5 @@
 <?php
-require_once '../../config/db_connection.php';
+require_once 'config/db_connection.php';
 
 // Lấy thông tin dịch vụ
 $slug = $_GET['slug'] ?? '';
@@ -10,7 +10,7 @@ $result = $stmt->get_result();
 $service = $result->fetch_assoc();
 
 if (!$service) {
-    header('Location: trangchu.php');
+    header('Location: index.php');
     exit;
 }
 
@@ -33,12 +33,12 @@ $features = json_decode($service['tinh_nang_noi_bat'], true) ?: [];
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
     <title>Chi tiết dịch vụ - VNPT Bình Thủy</title>
-    <link rel="icon" type="images/png" href="../images/logoVNPT.png">
+    <link rel="icon" type="images/png" href="assets/images/logoVNPT.png">
     <!-- Bootstrap 5 CSS -->
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
     <!-- Font Awesome 6 -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="assets/css/style.css">
     <style>
         /* ========== Chi tiết dịch vụ ========== */
         .page-container {
@@ -278,7 +278,7 @@ $features = json_decode($service['tinh_nang_noi_bat'], true) ?: [];
 
 <body>
     <!-- Header -->
-    <?php include("header.html"); ?>
+    <?php include("assets/pages/header.html"); ?>
 
     <main class="page-container">
         <div class="container px-content">
@@ -359,7 +359,7 @@ $features = json_decode($service['tinh_nang_noi_bat'], true) ?: [];
         </div>
     </main>
     <!-- Footer -->
-    <?php include("footer.html"); ?>
+    <?php include("assets/pages/footer.html"); ?>
     <!-- Bootstrap JS -->
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
 </body>
