@@ -441,10 +441,16 @@ if ($result && $result->num_rows > 0) {
                                 class="fa-solid fa-chevron-right ms-1"></i></a>
                     </div>
                 </div> -->
-                <?php foreach ($services as $sv): ?>
+                <?php foreach ($services as $sv):
+                    $icon_css = $sv['icon_css'];
+                    // Thay thế icon cho VNPT Invoice (do "fa-shield-check" trong DB thuộc bản Pro, không hiển thị trên Free CDN)
+                    if ($sv['slug_dich_vu'] === 'vnpt-invoice' && strpos($icon_css, 'fa-shield-check') !== false) {
+                        $icon_css = 'fa-solid fa-file-invoice-dollar';
+                    }
+                ?>
                     <div class="col-md-6 col-lg-4">
                         <div class="service-card">
-                            <div class="service-icon"><i class="<?= htmlspecialchars($sv['icon_css']) ?>"></i></div>
+                            <div class="service-icon"><i class="<?= htmlspecialchars($icon_css) ?>"></i></div>
                             <h3><?= htmlspecialchars($sv['ten_dich_vu']) ?></h3>
                             <p><?= htmlspecialchars($sv['mo_ta_ngan']) ?></p>
                             <a href="chitiet.php?slug=<?= $sv['slug_dich_vu'] ?>" class="service-link">Xem chi tiết <i class="fa-solid fa-chevron-right ms-1"></i></a>
